@@ -9,6 +9,7 @@ import { TiendanubeClient } from './tiendanube/tiendanube.client';
 import { WebhookRegistrationService } from './webhooks/webhook-registration.service';
 import appConfig from './config/app.config';
 import webhookConfig from './config/webhook.config';
+import {TokenStorageService} from "./auth/token-storage.service";
 
 @Module({
     imports: [
@@ -18,6 +19,6 @@ import webhookConfig from './config/webhook.config';
         }),
     ],
     controllers: [OAuthController, WebhooksController],
-    providers: [OAuthService, WebhooksService, TiendanubeService, TiendanubeClient, WebhookRegistrationService],
+    providers: [OAuthService, WebhooksService, TiendanubeService, TiendanubeClient, WebhookRegistrationService, TokenStorageService],
 })
 export class AppModule {}

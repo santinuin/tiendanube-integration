@@ -3,12 +3,14 @@ import { Injectable } from '@nestjs/common';
     import axios from 'axios';
     import * as querystring from 'querystring';
     import { WebhookRegistrationService } from '../webhooks/webhook-registration.service';
+import {TokenStorageService} from "./token-storage.service";
 
     @Injectable()
     export class OAuthService {
         constructor(
             private configService: ConfigService,
-            private webhookRegistrationService: WebhookRegistrationService
+            private webhookRegistrationService: WebhookRegistrationService,
+            private tokenStorageService: TokenStorageService
         ) {}
 
         async exchangeCodeForToken(code: string) {
@@ -27,6 +29,12 @@ import { Injectable } from '@nestjs/common';
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
             });
+
+            // Guardar el token en el servicio de almacenamiento
+            this.tokenStorageService.setToken(
+                response.data.user_id.toString(),
+                response.data.access_token
+            );
 
             // Después de obtener el token, registrar los webhooks necesarios
             await this.registerRequiredWebhooks(response.data.access_token, response.data.user_id);
