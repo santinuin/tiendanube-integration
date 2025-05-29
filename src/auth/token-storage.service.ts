@@ -2,21 +2,22 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class TokenStorageService {
-  private tokens: Map<string, string> = new Map();
+  private tokens: Map<number, string> = new Map();
 
-  setToken(storeId: string, accessToken: string) {
+  setToken(storeId: number, accessToken: string) {
+    console.log(`Storing token for store ID ${storeId}: ${accessToken}`);
     this.tokens.set(storeId, accessToken);
   }
 
-  getToken(storeId: string): string | null {
+  getToken(storeId: number): string | null {
     return this.tokens.get(storeId) || null;
   }
 
-  hasToken(storeId: string): boolean {
+  hasToken(storeId: number): boolean {
     return this.tokens.has(storeId);
   }
 
-  removeToken(storeId: string): boolean {
+  removeToken(storeId: number): boolean {
     return this.tokens.delete(storeId);
   }
 }

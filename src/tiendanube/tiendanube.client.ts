@@ -1,13 +1,13 @@
 import axios from 'axios';
 
 export class TiendanubeClient {
-    constructor(private readonly token: string, private readonly storeId: string) {}
+    constructor(private readonly token: string, private readonly storeId: number) {}
 
-    async getProducts() {
-        const response = await axios.get(`https://${this.storeId}.tiendanube.com/v1/products`, {
+    async getOrderById(orderId: number) {
+        const response = await axios.get(`https://api.tiendanube.com/2025-03/${this.storeId}/orders/${orderId}`, {
             headers: {
-                Authentication: `bearer ${this.token}`,
-            },
+                'Authentication': `bearer ${this.token}`
+            }
         });
         return response.data;
     }

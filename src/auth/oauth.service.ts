@@ -32,7 +32,7 @@ import {TokenStorageService} from "./token-storage.service";
 
             // Guardar el token en el servicio de almacenamiento
             this.tokenStorageService.setToken(
-                response.data.user_id.toString(),
+                response.data.user_id,
                 response.data.access_token
             );
 
