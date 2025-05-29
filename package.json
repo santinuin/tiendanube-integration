@@ -4,9 +4,10 @@
   "description": "OAuth integration with Tiendanube",
   "main": "dist/main.js",
   "scripts": {
+    "postinstall": "node scripts/ci-helper.cjs",
     "start": "nest start",
     "start:dev": "nest start --watch",
-    "build": "nest build",
+    "build": "node scripts/ci-helper.cjs && nest build",
     "format": "prettier --write \"src/**/*.ts\""
   },
   "dependencies": {
